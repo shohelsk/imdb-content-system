@@ -1,0 +1,246 @@
+{
+  "info": {
+    "name": "IMDb Content System API",
+    "description": "API collection for IMDb Content Upload and Review System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "health"]
+        },
+        "description": "Check if the API is running"
+      }
+    },
+    {
+      "name": "Upload CSV",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "/path/to/your/movies.csv",
+              "description": "CSV file to upload"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/upload",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "upload"]
+        },
+        "description": "Upload a CSV file containing movie data"
+      }
+    },
+    {
+      "name": "Get Movies - Basic",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/movies",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "movies"]
+        },
+        "description": "Get movies with default pagination (page 1, 20 items)"
+      }
+    },
+    {
+      "name": "Get Movies - With Pagination",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/movies?page=2&page_size=50",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "movies"],
+          "query": [
+            {
+              "key": "page",
+              "value": "2",
+              "description": "Page number"
+            },
+            {
+              "key": "page_size",
+              "value": "50",
+              "description": "Items per page"
+            }
+          ]
+        },
+        "description": "Get movies with custom pagination"
+      }
+    },
+    {
+      "name": "Get Movies - Filter by Year",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/movies?year=2020",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "movies"],
+          "query": [
+            {
+              "key": "year",
+              "value": "2020",
+              "description": "Filter by release year"
+            }
+          ]
+        },
+        "description": "Get movies released in a specific year"
+      }
+    },
+    {
+      "name": "Get Movies - Filter by Language",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/movies?language=en",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "movies"],
+          "query": [
+            {
+              "key": "language",
+              "value": "en",
+              "description": "Filter by language code"
+            }
+          ]
+        },
+        "description": "Get movies in a specific language"
+      }
+    },
+    {
+      "name": "Get Movies - Sort by Release Date (Desc)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/movies?sort_by=release_date&sort_order=desc",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "movies"],
+          "query": [
+            {
+              "key": "sort_by",
+              "value": "release_date",
+              "description": "Sort by release_date or ratings"
+            },
+            {
+              "key": "sort_order",
+              "value": "desc",
+              "description": "Sort order: asc or desc"
+            }
+          ]
+        },
+        "description": "Get movies sorted by release date (newest first)"
+      }
+    },
+    {
+      "name": "Get Movies - Sort by Ratings (Desc)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/movies?sort_by=ratings&sort_order=desc",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "movies"],
+          "query": [
+            {
+              "key": "sort_by",
+              "value": "ratings",
+              "description": "Sort by ratings"
+            },
+            {
+              "key": "sort_order",
+              "value": "desc",
+              "description": "Descending order"
+            }
+          ]
+        },
+        "description": "Get movies sorted by ratings (highest first)"
+      }
+    },
+    {
+      "name": "Get Movies - Combined Filters",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/movies?page=1&page_size=20&year=2020&language=en&sort_by=ratings&sort_order=desc",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "movies"],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "page_size",
+              "value": "20"
+            },
+            {
+              "key": "year",
+              "value": "2020"
+            },
+            {
+              "key": "language",
+              "value": "en"
+            },
+            {
+              "key": "sort_by",
+              "value": "ratings"
+            },
+            {
+              "key": "sort_order",
+              "value": "desc"
+            }
+          ]
+        },
+        "description": "Get movies with all filters and sorting applied"
+      }
+    },
+    {
+      "name": "Get Statistics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/stats",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "stats"]
+        },
+        "description": "Get database statistics"
+      }
+    }
+  ]
+}
